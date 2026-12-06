@@ -1,6 +1,6 @@
 import pandas as pd
 import yaml
-
+from sklearn.model_selection import train_test_split
 
 def load_config(path="config.yaml"):
     """Read config.yaml and return it as a Python dictionary."""
@@ -16,3 +16,13 @@ def load_data(config):
     y = df[target]
     X = df.drop(columns=to_drop)
     return df, X, y
+
+def split_data(X, y, config):
+    """Split into train and validation using the settings in the config."""
+    s = config["split"]
+    return train_test_split(
+        X, y,
+        test_size=s["test_size"],
+        stratify=y,
+        random_state=s["random_state"],
+    )
