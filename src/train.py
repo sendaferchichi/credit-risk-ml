@@ -42,7 +42,18 @@ def main():
 
         joblib.dump(model, "models/model.pkl")
         print("Model saved to models/model.pkl")
-
+        
+        schema = {
+            "columns": list(X_train.columns),
+            "categories": {
+                c: list(X_train[c].cat.categories)
+                for c in X_train.columns
+                if str(X_train[c].dtype) == "category"
+            },
+        }
+        joblib.dump(schema, "models/schema.pkl")
+        print(f"Schema saved: {len(schema['columns'])} columns, "
+              f"{len(schema['categories'])} categorical")
 
 if __name__ == "__main__":
     main()
