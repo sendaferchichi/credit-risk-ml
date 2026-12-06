@@ -18,3 +18,6 @@ model:
   subsample: 0.8
   subsample_freq: 1
   min_child_samples: 100
+
+decision:
+  cost_ratio: 5.67   # a default costs 5.67x more than a refused good client (threshold ≈ 0.15)
