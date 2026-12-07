@@ -1,0 +1,11 @@
+.venv
+.git
+data
+notebooks
+reports
+tests
+mlruns
+mlflow.db
+__pycache__
+.pytest_cache
+CLAUDE.md
