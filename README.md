@@ -105,3 +105,12 @@ SHAP reasons for example clients. A FastAPI endpoint (`/predict`) serves the sam
     python -m streamlit run app.py
 
 The Kaggle data goes in `data/`, and notebooks 01-06 build `train_prepared.pkl`.
+
+## Run with Docker
+
+    python -m src.train        # creates models/model.pkl and models/schema.pkl
+    docker build -t credit-risk-api .
+    docker run --rm -p 8000:8000 credit-risk-api
+
+Then open http://127.0.0.1:8000/docs. The image contains the trained model,
+so it must be built after training.
