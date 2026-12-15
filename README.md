@@ -92,12 +92,12 @@ Measured on the **final model** (gender and age excluded), threshold 0.15, valid
 - Young clients who would have repaid are wrongly refused about 7 times more often
   than clients over 60. I did not mitigate this; options are fairness-constrained
   training or a different decision policy, each with trade-offs for the business.
-  
-  - **Is the gender gap the model or the data?** Real default rates are 7.0% (women) and
+- **Is the gender gap the model or the data?** Real default rates are 7.0% (women) and
   10.2% (men); the model's average predicted risk is 7.3% and 9.4%, so it is roughly
   calibrated by gender and the refusal gap largely mirrors a real gap. Because base
   rates differ, calibration and equal error rates cannot both hold, so the choice of
   fairness criterion is a business decision.
+  
 ## Demo
 
 ![Demo](reports/demo.png)
