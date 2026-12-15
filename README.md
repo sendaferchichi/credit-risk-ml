@@ -74,14 +74,30 @@ refusal threshold of 1/(5.67+1) = 0.15. At that threshold, on validation data:
 
 ## Fairness
 
-- **Gender:** at threshold 0.15, women were refused 11.0% of the time, men 20.0%.
-  Removing gender reduced the gap by about 25% at a cost of 0.0019 AUC.
-- **Age:** refusal rates were 25.4% (<30), 16.4% (30-45), 9.6% (45-60), 3.9% (60+).
-  Removing age cost 0.0014 AUC but did **not** reduce the gap (under-30s: 27.9%),
-  because age is encoded in other features (employment length, loan history).
-  Excluding it is a procedural safeguard, not a fix.
-- Groups were checked one attribute at a time; the final model excludes both.
+Measured on the **final model** (gender and age excluded), threshold 0.15, validation set:
 
+| Group | Refused | Good clients wrongly refused | Defaulters caught |
+|---|---|---|---|
+| Women | 11.7% | 9.6% | 40.2% |
+| Men | 18.4% | 14.8% | 50.8% |
+| Under 30 | 27.9% | 23.7% | 61.5% |
+| 30-45 | 15.5% | 12.4% | 47.4% |
+| 45-60 | 9.7% | 7.8% | 35.2% |
+| 60+ | 4.0% | 3.2% | 19.4% |
+
+- Excluding gender narrowed the gender gap from 9.0 to 6.7 points, at a cost of 0.0019 AUC.
+- Excluding age cost 0.0015 AUC and did **not** shrink the age gap, because age is
+  encoded in other features (employment length, loan history). It is a procedural
+  safeguard, not a fix.
+- Young clients who would have repaid are wrongly refused about 7 times more often
+  than clients over 60. I did not mitigate this; options are fairness-constrained
+  training or a different decision policy, each with trade-offs for the business.
+  
+  - **Is the gender gap the model or the data?** Real default rates are 7.0% (women) and
+  10.2% (men); the model's average predicted risk is 7.3% and 9.4%, so it is roughly
+  calibrated by gender and the refusal gap largely mirrors a real gap. Because base
+  rates differ, calibration and equal error rates cannot both hold, so the choice of
+  fairness criterion is a business decision.
 ## Demo
 
 ![Demo](reports/demo.png)
